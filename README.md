@@ -17,10 +17,32 @@
 本机隧道（serveo）已非必需：只在需要「改完立刻看效果、又不想提交」时临时启动。
 
 ### 不被搜索引擎收录
-
 - 根目录 `robots.txt`：`User-agent: *` + `Disallow: /`
 - 第一页、第二页 `<head>` 里都加了 `<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">` 和 `googlebot` 同款
 - 链接照常能发给指定的人打开，只是搜索引擎不会收录。已收录过的老结果不会自动消失，需要到百度/必应/Google 的站长后台提交删除，或在结果页点「投诉快照」。
+
+## 本地改代码 + 推送（Git 已装好）
+
+| 项目 | 值 |
+| --- | --- |
+| Git 版本与位置 | 2.56.1，`D:\Software\Git`（`D:\Software\Git\cmd` 已加入用户 PATH） |
+| 本仓库 | `D:\Download\Happy_birthday` 已绑定远端 `git@github.com:yanfireall/happy-birthday.git` |
+| 认证方式 | SSH 免密，密钥 `C:\Users\Administrator\.ssh\id_ed25519`，已加入 GitHub 账号 |
+| 提交身份 | `yanfireall` / `yanfireall@users.noreply.github.com` |
+
+改完代码后任选一种：
+
+1. 双击 `推送更新.bat`（一条龙 add + commit + push，可带提交说明：`推送更新.bat "改标题"`）
+2. 新开一个 PowerShell 窗口，执行：
+
+       cd D:\Download\Happy_birthday
+       git add -A
+       git commit -m "改了什么"
+       git push
+
+推送成功后 GitHub Pages 约 30–60 秒自动重新构建，刷新线上地址即可看到新内容（浏览器可能缓存，强制刷新 Ctrl+F5）。
+
+想在推送前本地看效果：先起本地服务 `npx http-server . -p 8081 -a 0.0.0.0 -c-1`，再打开 http://127.0.0.1:8081 。
 
 ## 目录结构
 
