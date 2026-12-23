@@ -1,0 +1,22 @@
+/* 本地 Signika 字体（来自 @fontsource/signika），替代已无法访问的 Google Fonts */
+@font-face {
+  font-family: 'Signika';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/signika-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Signika';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('fonts/signika-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Signika';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/signika-700.woff2') format('woff2');
+}
