@@ -1,0 +1,381 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "htt`://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>生日快乐!</title>     
+    <link type="text/css" rel="stylesheet" href="./css/default.css">
+    <script type="text/javascript" src="./css/jquery.min.js"></script>
+    <script type="text/javascript" src="./css/jscex.min.js"></script>
+    <script type="text/javascript" src="./css/jscex-parser.js"></script>
+    <script type="text/javascript" src="./css/jscex-jit.js"></script>
+    <script type="text/javascript" src="./css/jscex-builderbase.min.js"></script>
+    <script type="text/javascript" src="./css/jscex-async.min.js"></script>
+    <script type="text/javascript" src="./css/jscex-async-powerpack.min.js"></script>
+    <script type="text/javascript" src="./css/functions.js" charset="utf-8"></script>
+    <script type="text/javascript" src="./css/love.js" charset="utf-8"></script>
+      <style type="text/css">
+<!--
+.STYLE1 {color: #666666}
+-->
+        </style>
+</head>
+    <body>
+      <!-- 背景音乐：浏览器禁止无交互自动播放，这里给一个可点的控音按钮，并在首次点击页面时尝试起播 -->
+      <audio id="bgm" src="music/love.mp3" preload="auto" loop playsinline></audio>
+      <button id="bgm-btn" type="button">♪ 点击播放音乐</button>
+      <style type="text/css">
+          #bgm-btn {
+              position: fixed;
+              left: 22px;
+              bottom: 24px;
+              z-index: 9999;
+              padding: 10px 18px;
+              border: 1px solid rgba(192, 57, 43, .35);
+              border-radius: 22px;
+              background: rgba(255, 255, 255, .92);
+              color: #c0392b;
+              font: 500 14px/1 "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+              cursor: pointer;
+              box-shadow: 0 4px 14px rgba(0, 0, 0, .14);
+              transition: background .2s ease, transform .2s ease;
+          }
+          #bgm-btn:hover { background: #fff; transform: translateY(-1px); }
+          #bgm-btn.playing { color: #8e8e8e; border-color: rgba(0, 0, 0, .12); box-shadow: none; }
+          #bgm-btn.pulse { animation: bgmPulse 1.6s ease-in-out infinite; }
+          @keyframes bgmPulse {
+              0%, 100% { box-shadow: 0 4px 14px rgba(0, 0, 0, .14); }
+              50% { box-shadow: 0 4px 22px rgba(192, 57, 43, .55); }
+          }
+          @media (max-width: 640px) {
+              #bgm-btn { left: 12px; bottom: 14px; padding: 9px 14px; font-size: 13px; }
+          }
+      </style>
+      <script type="text/javascript">
+          (function () {
+              var audio = document.getElementById('bgm');
+              var btn = document.getElementById('bgm-btn');
+              if (!audio || !btn) { return; }
+
+              function sync() {
+                  if (audio.paused) {
+                      btn.textContent = '♪ 点击播放音乐';
+                      btn.className = 'pulse';
+                  } else {
+                      btn.textContent = '♪ 音乐播放中';
+                      btn.className = 'playing';
+                  }
+              }
+
+              function tryPlay() {
+                  var p = audio.play();
+                  if (p && p.catch) { p.catch(function () { /* 被自动播放策略拦下，等用户点击 */ }); }
+              }
+
+              audio.addEventListener('play', sync);
+              audio.addEventListener('pause', sync);
+              audio.addEventListener('playing', sync);
+              audio.addEventListener('error', function () {
+                  btn.textContent = '♪ 加载失败，点此重试';
+                  btn.className = 'pulse';
+              });
+
+              btn.addEventListener('click', function (e) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  if (audio.paused) {
+                      if (audio.error) { audio.load(); }
+                      tryPlay();
+                  } else {
+                      audio.pause();
+                  }
+              });
+
+              // 首次在页面任意处点击/触摸时尝试起播，绕开自动播放限制
+              // 注意：必须跳过音乐按钮自身的点击，否则抓取阶段先起播、按钮处理器又把它暂停，导致点不动
+              function arm(e) {
+                  if (e && e.target && e.target.closest && e.target.closest('#bgm-btn')) { return; }
+                  if (!audio.paused) { return; }
+                  tryPlay();
+                  if (!audio.paused) {
+                      document.removeEventListener('click', arm, true);
+                      document.removeEventListener('touchstart', arm, true);
+                  }
+              }
+              document.addEventListener('click', arm, true);
+              document.addEventListener('touchstart', arm, true);
+
+              tryPlay();
+              sync();
+          })();
+      </script>
+        <div id="main">
+             <div id="wrap">
+                <div id="text">
+              <div id="code">
+            <font color="#FF0000">    
+<span class="say"><h1>我希望有个如你一般的人。</h1></span><br><br>
+<span class="say">我希望有个如你一般的人。</span><br> <br>    
+<span class="say">如这山间清晨一般明亮清爽，</span><br><br>
+<span class="say">如奔赴古城道路上阳光一般的人，</span><br><br>
+<span class="say">温暖而不炙热，覆盖我所有肌肤。</span><br><br>
+<span class="say">由起点到夜晚，由山野到书房，一切问题的答案都很简单。</span><br><br>
+<span class="say">我希望有个如你一般的人，贯彻未来，数遍生命的公路牌。</span><br><br>
+<span class="say"><span class="space"></span> -- 闫奥琪--</span><br>
+<span class="say"><h1>生日快乐!</h1></span><br>
+        </font>
+      </div>
+                </div>
+                <div id="clock-box">
+                    <!-- <span class="STYLE1"></span><font color="#33CC00">距离我喜欢你，</font>
+<span class="STYLE1">已经是……</span> -->
+<span class="STYLE1"></span>
+<font color="#33CC00"></font>
+<span class="STYLE1"></span>
+                  <!-- <div id="clock"></div> -->
+              </div>
+                <canvas id="canvas" width="1100" height="680"></canvas>
+            </div>
+            
+        </div>
+    
+    <script>
+    </script>
+
+    <script>
+    (function(){
+        var canvas = $('#canvas');
+    
+        if (!canvas[0].getContext) {
+            $("#error").show();
+            return false;        }
+
+        var width = canvas.width();
+        var height = canvas.height();        
+        canvas.attr("width", width);
+        canvas.attr("height", height);
+        var opts = {
+            seed: {
+                x: width / 2 - 20,
+                color: "rgb(190, 26, 37)",
+                scale: 2
+            },
+            branch: [
+                [535, 680, 570, 250, 500, 200, 30, 100, [
+                    [540, 500, 455, 417, 340, 400, 13, 100, [
+                        [450, 435, 434, 430, 394, 395, 2, 40]
+                    ]],
+                    [550, 445, 600, 356, 680, 345, 12, 100, [
+                        [578, 400, 648, 409, 661, 426, 3, 80]
+                    ]],
+                    [539, 281, 537, 248, 534, 217, 3, 40],
+                    [546, 397, 413, 247, 328, 244, 9, 80, [
+                        [427, 286, 383, 253, 371, 205, 2, 40],
+                        [498, 345, 435, 315, 395, 330, 4, 60]
+                    ]],
+                    [546, 357, 608, 252, 678, 221, 6, 100, [
+                        [590, 293, 646, 277, 648, 271, 2, 80]
+                    ]]
+                ]] 
+            ],
+            bloom: {
+                num: 700,
+                width: 1080,
+                height: 650,
+            },
+            footer: {
+                width: 1200,
+                height: 5,
+                speed: 10,
+            }
+        }
+
+        var tree = new Tree(canvas[0], width, height, opts);
+        var seed = tree.seed;
+        var foot = tree.footer;
+        var hold = 1;
+
+        // 整页等比缩放后，鼠标/触摸坐标要除以缩放系数才能对应到 1100x680 的画布坐标
+        function hbScaleFactor() { return window.__hbScale || 1; }
+
+        canvas.click(function(e) {
+            var offset = canvas.offset(), x, y;
+            x = (e.pageX - offset.left) / hbScaleFactor();
+            y = (e.pageY - offset.top) / hbScaleFactor();
+            if (seed.hover(x, y)) {
+                hold = 0; 
+                canvas.unbind("click");
+                canvas.unbind("mousemove");
+                canvas.removeClass('hand');
+            }
+        }).mousemove(function(e){
+            var offset = canvas.offset(), x, y;
+            x = (e.pageX - offset.left) / hbScaleFactor();
+            y = (e.pageY - offset.top) / hbScaleFactor();
+            canvas.toggleClass('hand', seed.hover(x, y));
+        });
+
+        var seedAnimate = eval(Jscex.compile("async", function () {
+            seed.draw();
+            while (hold) {
+                $await(Jscex.Async.sleep(10));
+            }
+            while (seed.canScale()) {
+                seed.scale(0.95);
+                $await(Jscex.Async.sleep(10));
+            }
+            while (seed.canMove()) {
+                seed.move(0, 2);
+                foot.draw();
+                $await(Jscex.Async.sleep(10));
+            }
+        }));
+
+        var growAnimate = eval(Jscex.compile("async", function () {
+            do {
+              tree.grow();
+                $await(Jscex.Async.sleep(10));
+            } while (tree.canGrow());
+        }));
+
+        var flowAnimate = eval(Jscex.compile("async", function () {
+            do {
+              tree.flower(2);
+                $await(Jscex.Async.sleep(10));
+            } while (tree.canFlower());
+        }));
+
+        var moveAnimate = eval(Jscex.compile("async", function () {
+            tree.snapshot("p1", 240, 0, 610, 680);
+            while (tree.move("p1", 500, 0)) {
+                foot.draw();
+                $await(Jscex.Async.sleep(10));
+            }
+            foot.draw();
+            tree.snapshot("p2", 500, 0, 610, 680);
+
+            // 会有闪烁不得意这样做, (＞﹏＜)
+            canvas.parent().css("background", "url(" + tree.toDataURL('image/png') + ")");
+            canvas.css("background", "#ffe");
+            $await(Jscex.Async.sleep(300));
+            canvas.css("background", "none");
+        }));
+
+        var jumpAnimate = eval(Jscex.compile("async", function () {
+            var ctx = tree.ctx;
+            while (true) {
+                tree.ctx.clearRect(0, 0, width, height);
+                tree.jump();
+                foot.draw();
+                $await(Jscex.Async.sleep(25));
+            }
+        }));
+
+        var textAnimate = eval(Jscex.compile("async", function () {
+        var together = new Date();
+        together.setFullYear(2009,10,23 );      //时间年月日
+        together.setHours(16);            //小时  
+        together.setMinutes(53);          //分钟
+        together.setSeconds(0);         //秒前一位
+        together.setMilliseconds(2);        //秒第二位
+
+        $("#code").show().typewriter();
+            $("#clock-box").fadeIn(500);
+            while (true) {
+                timeElapse(together);
+                $await(Jscex.Async.sleep(1000));
+            }
+        }));
+
+        var runAsync = eval(Jscex.compile("async", function () {
+            $await(seedAnimate());
+            $await(growAnimate());
+            $await(flowAnimate());
+            $await(moveAnimate());
+
+            textAnimate().start();
+
+            $await(jumpAnimate());
+        }));
+
+        runAsync().start();
+    })();
+    </script>
+
+    <!-- 整页等比缩放：按当前窗口宽高自动缩放 1100x680 的画布，居中显示，不出现横向滚动条 -->
+    <script type="text/javascript">
+        (function () {
+            var BASE_W = 1100, BASE_H = 680;
+            function fit() {
+                var wrap = document.getElementById('wrap');
+                var main = document.getElementById('main');
+                if (!wrap) { return; }
+                var vw = document.documentElement.clientWidth || window.innerWidth;
+                var vh = window.innerHeight;
+                var s = Math.min(vw / BASE_W, vh / BASE_H, 1);  // 只缩小不放大，保持清晰
+                window.__hbScale = s;
+                wrap.style.transformOrigin = 'top left';
+                wrap.style.transform = 'scale(' + s + ')';
+                wrap.style.marginTop = '0';
+                wrap.style.marginLeft = Math.max((vw - BASE_W * s) / 2, 0) + 'px';
+                if (main) {
+                    main.style.height = (BASE_H * s) + 'px';
+                    main.style.marginTop = Math.max((vh - BASE_H * s) / 2, 0) + 'px';
+                    main.style.overflow = 'hidden';
+                }
+                document.body.style.overflow = 'hidden';
+            }
+            fit();
+            window.addEventListener('resize', fit);
+            window.addEventListener('orientationchange', function () { setTimeout(fit, 200); });
+        })();
+    </script>
+
+    <!-- 页面末尾的 Next 按钮：跳转到第二份祝福（ayusharma/birthday） -->
+    <a id="next-page" href="./birthday/index.html" title="进入下一份祝福">Next ➜ 下一份祝福</a>
+    <style type="text/css">
+        #next-page {
+            position: fixed;
+            right: 28px;
+            bottom: 26px;
+            z-index: 9999;
+            padding: 12px 24px;
+            border-radius: 26px;
+            background: rgba(255, 255, 255, 0.94);
+            color: #c0392b;
+            font: 600 16px/1 "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+            text-decoration: none;
+            letter-spacing: 1px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity .9s ease, transform .2s ease, background .2s ease;
+            pointer-events: none;
+        }
+        #next-page.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        #next-page:hover {
+            background: #fff;
+            transform: translateY(-2px);
+        }
+        @media (max-width: 640px) {
+            #next-page {
+                right: 12px;
+                left: auto;
+                margin-right: 0;
+                bottom: 14px;
+                font-size: 13px;
+                padding: 9px 14px;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+        // 动画播完（约 6 秒）后再淡入，避免打断开场效果
+        setTimeout(function () {
+            var btn = document.getElementById('next-page');
+            if (btn) { btn.className = 'show'; }
+        }, 6000);
+    </script>
+
+    </body></html>
+
