@@ -1,0 +1,17 @@
+# 本地服务与依赖（不需要进仓库）
+node_modules/
+package.json
+package-lock.json
+
+# 运行日志
+*.log
+*.log.err
+server.log*
+
+# 本地预览截图
+预览*.png
+
+# 系统垃圾
+.DS_Store
+Thumbs.db
+desktop.ini

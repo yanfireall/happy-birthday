@@ -7,6 +7,21 @@
 - 第二页：ayusharma/birthday（灯泡、气球、蛋糕、蜡烛交互动画 + 背景音乐）
   源码：https://github.com/ayusharma/birthday
 
+## 公网访问地址（永久，无需开电脑）
+
+**https://yanfireall.github.io/happy-birthday/**
+
+2026-12-23 通过 GitHub Pages 发布，仓库 https://github.com/yanfireall/happy-birthday （公开）。
+页面全部静态、资源全部相对路径，因此放在子路径下也能正常互相跳转。更新网页时把改动同步到仓库即可，Pages 会自动重新发布。
+
+本机隧道（serveo）已非必需：只在需要「改完立刻看效果、又不想提交」时临时启动。
+
+### 不被搜索引擎收录
+
+- 根目录 `robots.txt`：`User-agent: *` + `Disallow: /`
+- 第一页、第二页 `<head>` 里都加了 `<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">` 和 `googlebot` 同款
+- 链接照常能发给指定的人打开，只是搜索引擎不会收录。已收录过的老结果不会自动消失，需要到百度/必应/Google 的站长后台提交删除，或在结果页点「投诉快照」。
+
 ## 目录结构
 
     D:\Download\Happy_birthday\
